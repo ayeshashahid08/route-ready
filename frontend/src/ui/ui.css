@@ -1,0 +1,100 @@
+/* Shared UI components. Values come from styles/tokens.css. */
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: var(--font-h3); /* 16 px semibold */
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.btn-m { height: var(--control-height-m); padding: 0 var(--space-16); }
+.btn-l { height: var(--control-height-l); padding: 0 var(--space-24); }
+.btn-full { width: 100%; }
+
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+
+.btn-secondary { background: var(--color-background); color: var(--color-primary); border-color: var(--color-primary); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-surface); }
+
+.btn-ghost { background: transparent; color: var(--color-accent); }
+.btn-ghost:hover:not(:disabled) { background: var(--color-accent-light); color: var(--color-accent-hover); }
+
+.btn-danger { background: var(--color-danger); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #a82828; }
+
+.btn:disabled:not([aria-busy="true"]) {
+  cursor: not-allowed;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+.btn-ghost:disabled:not([aria-busy="true"]) { background: transparent; border-color: transparent; }
+
+.btn[aria-busy="true"] { cursor: progress; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Icon button (Call, WhatsApp, Navigate) ---------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-m);
+  height: var(--control-height-m);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+.icon-btn:hover { background: var(--color-accent-light); border-color: var(--color-accent-light); color: var(--color-accent-hover); text-decoration: none; }
+.icon-btn[aria-disabled="true"],
+.icon-btn:disabled { cursor: not-allowed; background: var(--color-surface); color: var(--color-text-muted); border-color: var(--color-border); pointer-events: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-row { display: flex; gap: var(--space-8); } /* at least 8 px between touch targets */
+
+/* ---------- Text input and select ---------- */
+.field { display: flex; flex-direction: column; gap: var(--space-8); max-width: 480px; }
+.field-label { font: var(--font-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text); }
+.field-control {
+  height: var(--control-height-l);
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  font: var(--font-body); /* 16 px stops iPhones zooming in on focus */
+  color: var(--color-text);
+  width: 100%;
+}
+.field-control::placeholder { color: var(--color-text-muted); }
+.field-control:focus { outline: none; border: 2px solid var(--color-accent); padding: 0 calc(var(--space-16) - 1px); }
+.field-control[aria-invalid="true"] { border: 2px solid var(--color-danger); padding: 0 calc(var(--space-16) - 1px); }
+.field-control:disabled { background: var(--color-surface); color: var(--color-text-muted); cursor: not-allowed; }
+
+select.field-control {
+  appearance: none;
+  padding-right: var(--space-48);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235B6B7F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-16) center;
+  cursor: pointer;
+}
+
+.field-help { font: var(--font-body-small); color: var(--color-text-muted); }
+.field-error { font: var(--font-body-small); color: var(--color-danger); }

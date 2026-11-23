@@ -4,6 +4,7 @@ import LoginPage from './auth/LoginPage';
 import HeadHome from './head/HeadHome';
 import StudentHome from './student/StudentHome';
 import CaptainHome from './captain/CaptainHome';
+import StyleGuidePreview from './ui/StyleGuidePreview';
 
 // Where each person lands after login. A head who also drives lands on the head area.
 function homeFor(user) {
@@ -30,6 +31,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<LoginRoute />} />
+      {/* Development only: shared components preview. Open /style-guide. */}
+      {import.meta.env.DEV && <Route path="/style-guide" element={<StyleGuidePreview />} />}
       <Route path="/head/*" element={<RequireRole role="head"><HeadHome /></RequireRole>} />
       <Route path="/student/*" element={<RequireRole role="student"><StudentHome /></RequireRole>} />
       <Route path="/captain/*" element={<RequireRole role="captain"><CaptainHome /></RequireRole>} />
