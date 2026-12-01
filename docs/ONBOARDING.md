@@ -208,11 +208,10 @@ Do them in this order. Each has a "done when" line.
 5. Inbox (inbox/): list newest first, unread highlighted, tap to mark read, a "mark all
    read" button, and an unread count badge in the top bar that refreshes every 30 seconds.
    Contract section 6, mock key: notifications. C's screens reuse this same component.
-6. Admin screens (head/): users (add, edit, deactivate, reset password, unavailable shifts),
-   vans, document verification (verify / reject with a reason) and leaves.
-   The endpoints are live: contract section 7, mock keys adminUsers, adminVans,
-   adminDocuments, adminLeaves. The calls are ready in api/admin.js (fake and real branch).
-   When adding a leave, show affectedPlans: a draft plan must be generated again.
+6. Admin screens (head/), DONE: People, Vans, Documents and Leaves tabs
+   (PeoplePage, VansPage, DocumentsReviewPage, LeavesPage, admin.css). They use
+   contract section 7 through api/admin.js, and work in fake mode too (mock keys
+   adminUsers, adminVans, adminDocuments, adminLeaves).
 
 ## 10. C: student and captain screens
 

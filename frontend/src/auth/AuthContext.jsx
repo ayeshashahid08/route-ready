@@ -22,4 +22,6 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={{ user, saveLogin, logout }}>{children}</AuthContext.Provider>;
 }
 
+// The hook lives next to its provider on purpose; fast refresh still works for AuthProvider.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

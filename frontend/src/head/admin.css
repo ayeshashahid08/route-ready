@@ -1,0 +1,152 @@
+/* Head admin pages: people, vans, documents, leaves. Phone first, then wider screens. */
+
+.admin-page { display: grid; gap: var(--space-16); }
+.admin-page .page-head { margin-bottom: 0; }
+
+/* ---------- Filters ---------- */
+.admin-filters {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+.admin-filters .field { margin: 0; }
+@media (min-width: 720px) {
+  .admin-filters { grid-template-columns: 2fr 1fr auto; align-items: end; }
+}
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-height-m);
+  font: var(--font-body-small);
+  cursor: pointer;
+}
+.admin-check input { width: 18px; height: 18px; accent-color: var(--color-accent); }
+
+.admin-count { font: var(--font-caption); color: var(--color-text-muted); }
+
+/* ---------- Lists of rows ---------- */
+.admin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+.admin-row:first-child { border-top: 0; }
+.admin-row.is-inactive { background: var(--color-surface); }
+.admin-row.is-inactive .admin-name { color: var(--color-text-muted); }
+button.admin-row {
+  width: 100%;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button.admin-row:hover { background: var(--color-surface); }
+button.admin-row:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
+
+.admin-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  font: var(--font-caption);
+  font-weight: 700;
+  background: var(--color-accent-light);
+  color: var(--color-accent-strong);
+}
+.admin-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.admin-name { font: var(--font-h3); overflow-wrap: anywhere; }
+.admin-meta { font: var(--font-body-small); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.admin-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.admin-chevron { flex-shrink: 0; color: var(--color-text-muted); }
+
+/* ---------- Forms in dialogs ---------- */
+.admin-form { display: grid; gap: var(--space-16); }
+.admin-form .field { margin: 0; }
+.admin-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+}
+.admin-fieldset legend {
+  font: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+.admin-choices { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
+.admin-section {
+  display: grid;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+.admin-section h3 { font: var(--font-h3); margin: 0; }
+.admin-two { display: grid; gap: var(--space-16); }
+@media (min-width: 560px) { .admin-two { grid-template-columns: 1fr 1fr; } }
+
+/* The new login to pass on: easy to read aloud or copy */
+.admin-credentials {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: var(--font-body);
+}
+.admin-credentials dt { font: var(--font-caption); color: var(--color-text-muted); }
+.admin-credentials dd { margin: 0; font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* ---------- Document review cards ---------- */
+.doc-review-list { display: grid; gap: var(--space-12); }
+@media (min-width: 900px) { .doc-review-list { grid-template-columns: 1fr 1fr; } }
+.doc-review {
+  align-content: start;
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+.doc-review-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.doc-review dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px var(--space-16);
+  margin: 0;
+}
+.doc-review dt { font: var(--font-body-small); color: var(--color-text-muted); }
+.doc-review dd { margin: 0; font: var(--font-body-small); font-weight: 600; overflow-wrap: anywhere; }
+.doc-review-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+/* ---------- Leaves ---------- */
+.leave-form { display: grid; gap: var(--space-16); padding: var(--space-16); }
+.leave-form .field { margin: 0; }
+@media (min-width: 720px) {
+  .leave-form { grid-template-columns: 1.4fr 1fr 1fr; align-items: end; }
+  .leave-form .leave-reason { grid-column: 1 / 3; }
+}
+.leave-date { min-width: 64px; text-align: center; }
+.leave-date strong { display: block; font: var(--font-h2); line-height: 1; }
+.leave-date span { font: var(--font-caption); color: var(--color-text-muted); text-transform: uppercase; }
+
+/* The documents filter uses the shared tab look on <button>s instead of links */
+button.tab { border: 0; font: 600 14px/20px var(--font-family); cursor: pointer; white-space: nowrap; }
+button.tab:not(.tab-active) { background: transparent; }
+button.tab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.admin-avatar svg { width: 20px; height: 20px; }
