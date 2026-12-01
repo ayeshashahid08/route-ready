@@ -1,4 +1,14 @@
 require('dotenv').config();
+
+// Refuse to start with missing secrets. A server running without JWT_SECRET would
+// fail in confusing ways at the first login.
+for (const name of ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET']) {
+  if (!process.env[name]) {
+    console.error(`Missing ${name} in .env`);
+    process.exit(1);
+  }
+}
+
 const app = require('./app');
 const pool = require('./db');
 
