@@ -181,7 +181,85 @@ Response 200:
 ### POST /api/me/notifications/:id/read    Response 200: { "ok": true }
 ### POST /api/me/notifications/read-all    Response 200: { "ok": true }
 
+## 7. Head admin (head only)
+
+All paths start with /api/admin and need the head role. Every change is written to the audit log.
+
+### Users
+
+#### GET /api/admin/users?role=captain&q=imran&active=true
+All three filters are optional. role is student, captain or head; q matches name or phone.
+Response 200: array of users, sorted by name. See "adminUsers" in mock-data.json. Fields:
+id, fullName, phone, email, roles, isActive, mustChangePassword, locationSet, and
+captain (null unless the user has the captain role):
+{ verificationStatus (or null if no documents yet), licenceExpiry, licenceExpiresInDays,
+  van { vanId, plate } or null, unavailableShifts ["A","B"] }
+
+#### POST /api/admin/users
+Request:
+    { "fullName": "Student 17", "phone": "+923110000017", "email": null,
+      "roles": ["student"], "tempPassword": "Welcome123" }
+Rules: phone "+92" and 10 digits, unique (else 409 CONFLICT); roles not empty;
+tempPassword 8 to 72 characters. The user must change it at first login.
+Response 201: the user (same shape as one item of GET).
+
+#### PATCH /api/admin/users/:id
+Send only what changes:
+    { "fullName": "...", "email": "...", "roles": ["captain"], "isActive": false,
+      "unavailableShifts": ["A", "B"] }
+unavailableShifts is for captains: shifts they never drive. Response 200: the user.
+Rules: the head cannot deactivate themselves or remove their own head role (409 CONFLICT).
+Deactivated users cannot log in and are left out of new plans.
+
+#### POST /api/admin/users/:id/reset-password
+Request: { "tempPassword": "Welcome123" }   Response 200: { "ok": true }
+The user must change it again at the next login.
+
+### Vans
+
+#### GET /api/admin/vans
+Response 200: array of { vanId, plate, capacity, ownership, isActive, captain {id, fullName} or null }.
+ownership is "captain_owned" or "head_provided".
+
+#### POST /api/admin/vans
+Request:  { "plate": "FAKE-007", "capacity": 7, "ownership": "head_provided", "captainId": null }
+Response 201: the van. 409 CONFLICT if the plate exists or the captain already has a van.
+
+#### PATCH /api/admin/vans/:vanId
+Send only what changes: { "capacity": 8, "ownership": "...", "captainId": 4, "isActive": true }
+captainId null takes the van away from its captain. Response 200: the van.
+A captain drives only with an active van of their own.
+
+### Captain documents
+
+#### GET /api/admin/captain-documents?status=pending
+status is optional (pending, verified, rejected). The head sees the full numbers to check them.
+Response 200: array of { captain {id, fullName, phone}, cnic, licenceNo, licenceExpiry,
+licenceExpiresInDays, verificationStatus, rejectionReason, updatedAt }.
+
+#### POST /api/admin/captain-documents/:captainId/verify
+Response 200: { "verificationStatus": "verified" }. The captain gets an inbox message.
+
+#### POST /api/admin/captain-documents/:captainId/reject
+Request: { "reason": "Licence photo unreadable" }
+Response 200: { "verificationStatus": "rejected" }. The captain gets an inbox message with the reason.
+
+### Captain leaves
+
+#### GET /api/admin/leaves?from=2026-12-01&to=2026-12-31
+Both optional (default: today onward). Response 200: array of
+{ leaveId, captain {id, fullName}, date, shiftCode (null = whole day), reason }.
+
+#### POST /api/admin/leaves
+Request: { "captainId": 3, "date": "2026-12-04", "shiftCode": null, "reason": "Family event" }
+Response 201: { "leave": {...same as GET item...}, "affectedPlans": [ { planId, shiftCode, status } ] }
+affectedPlans lists plans on that date where the captain already drives. A draft plan:
+generate it again. A published plan: the captain still drives it, so arrange cover.
+Error 400 DATE_IN_PAST.
+
+#### DELETE /api/admin/leaves/:leaveId    Response 200: { "ok": true }
+
 ## Not in this version (planned later)
 
-Head admin endpoints (users, vans, document verification, leaves), pending-head approvals,
-licence reminders, audit log, merge suggestions.
+Pending-head approvals, terms management (the seed creates the term), licence reminders,
+audit log screen, merge suggestions.
