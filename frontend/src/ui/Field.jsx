@@ -27,18 +27,32 @@ function FieldShell({ id, label, help, error, children }) {
   );
 }
 
-export function TextField({ label, help, error, id, ...inputProps }) {
+/**
+ * trailing: optional element shown inside the right edge of the input,
+ * e.g. a "Show" button for passwords.
+ */
+export function TextField({ label, help, error, id, trailing, ...inputProps }) {
   const autoId = useId();
   const fieldId = id || autoId;
+  const input = (
+    <input
+      id={fieldId}
+      className={trailing ? "field-control field-control-trailing" : "field-control"}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error || help ? `${fieldId}-msg` : undefined}
+      {...inputProps}
+    />
+  );
   return (
     <FieldShell id={fieldId} label={label} help={help} error={error}>
-      <input
-        id={fieldId}
-        className="field-control"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error || help ? `${fieldId}-msg` : undefined}
-        {...inputProps}
-      />
+      {trailing ? (
+        <div className="field-wrap">
+          {input}
+          <div className="field-trailing">{trailing}</div>
+        </div>
+      ) : (
+        input
+      )}
     </FieldShell>
   );
 }

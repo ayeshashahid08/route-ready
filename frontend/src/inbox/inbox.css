@@ -1,0 +1,69 @@
+.inbox { display: flex; flex-direction: column; max-height: min(520px, calc(100dvh - 96px)); }
+
+.inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-16) var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inbox-all {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font: var(--font-body-small);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}
+.inbox-all:hover { background: var(--color-accent-light); }
+
+.inbox-list { list-style: none; margin: 0; padding: var(--space-4) 0; overflow-y: auto; }
+
+.inbox-item {
+  width: 100%;
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-start;
+  padding: var(--space-12) var(--space-16);
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+.inbox-item:hover { background: var(--color-surface); }
+.inbox-unread { background: rgba(46, 159, 176, 0.07); color: var(--color-text); }
+.inbox-unread:hover { background: rgba(46, 159, 176, 0.12); }
+
+.inbox-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: transparent;
+}
+.inbox-unread .inbox-dot { background: var(--color-accent); }
+
+.inbox-text { display: grid; gap: 2px; }
+.inbox-msg { font: var(--font-body-small); }
+.inbox-unread .inbox-msg { font-weight: 500; }
+.inbox-time { font: var(--font-caption); color: var(--color-text-muted); }
+
+.inbox-empty { padding: var(--space-24) var(--space-16); display: grid; gap: var(--space-8); justify-items: start; }
+
+.inbox-skel { display: grid; gap: 8px; padding: var(--space-12) var(--space-16) var(--space-12) 36px; }
+.inbox-skel span {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-surface), var(--color-border), var(--color-surface));
+  background-size: 200% 100%;
+  animation: inbox-shimmer 1.2s linear infinite;
+}
+.inbox-skel span:last-child { width: 40%; }
+@keyframes inbox-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .inbox-skel span { animation: none; } }

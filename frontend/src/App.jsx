@@ -5,6 +5,8 @@ import HeadHome from './head/HeadHome';
 import StudentHome from './student/StudentHome';
 import CaptainHome from './captain/CaptainHome';
 import StyleGuidePreview from './ui/StyleGuidePreview';
+import AppLayout from './layout/AppLayout';
+import SetupPage from './student/SetupPage';
 
 // Where each person lands after login. A head who also drives lands on the head area.
 function homeFor(user) {
@@ -14,6 +16,12 @@ function homeFor(user) {
 }
 
 // Blocks a page unless the logged-in user has the needed role.
+// Any logged-in user (used by the first-login page)
+function RequireLogin({ children }) {
+  const { user } = useAuth();
+  return user ? children : <Navigate to="/login" replace />;
+}
+
 function RequireRole({ role, children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -31,11 +39,12 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<LoginRoute />} />
+      <Route path="/setup" element={<RequireLogin><SetupPage /></RequireLogin>} />
       {/* Development only: shared components preview. Open /style-guide. */}
       {import.meta.env.DEV && <Route path="/style-guide" element={<StyleGuidePreview />} />}
-      <Route path="/head/*" element={<RequireRole role="head"><HeadHome /></RequireRole>} />
-      <Route path="/student/*" element={<RequireRole role="student"><StudentHome /></RequireRole>} />
-      <Route path="/captain/*" element={<RequireRole role="captain"><CaptainHome /></RequireRole>} />
+      <Route path="/head/*" element={<RequireRole role="head"><AppLayout><HeadHome /></AppLayout></RequireRole>} />
+      <Route path="/student/*" element={<RequireRole role="student"><AppLayout><StudentHome /></AppLayout></RequireRole>} />
+      <Route path="/captain/*" element={<RequireRole role="captain"><AppLayout><CaptainHome /></AppLayout></RequireRole>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

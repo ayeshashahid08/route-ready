@@ -3,21 +3,33 @@
   Every colour, size and shadow in the app should come from here.
   Change a value once and every screen updates.
 */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap");
 
 :root {
-  /* ---------- Colours ---------- */
-  --color-primary: #0a2540; /* top bar, headings, main buttons */
-  --color-primary-hover: #143a60;
-  --color-accent: #4c5fd5; /* links, focus, selection, active tabs, unread dot */
-  --color-accent-hover: #3d4fbf;
-  --color-accent-light: #e6e9fa;
+  /* ---------- Brand palette (dark, used on the login page) ---------- */
+  --rr-graphite: #111820; /* Deep Graphite: main dark background */
+  --rr-slate: #202c35; /* Charcoal Slate: cards and input surfaces */
+  --rr-steel: #354b57; /* Steel Blue: borders and dividers */
+  --rr-teal: #2e9fb0; /* Coastal Teal: buttons, interactive elements, highlights */
+  --rr-ice: #a9e3e8; /* Ice Blue: small accents only */
+  --rr-white: #f1f5f6; /* Soft White: headings and text */
+  --font-display-family: "Montserrat", "Inter", system-ui, sans-serif;
 
-  --color-text: #0a2540;
-  --color-text-muted: #5b6b7f;
+  /* ---------- Colours (app screens: light, with graphite and teal) ---------- */
+  --color-primary: #111820; /* Deep Graphite: top bar, headings */
+  --color-primary-hover: #202c35;
+  --color-accent: #2e9fb0; /* Coastal Teal: main buttons, focus, selection, unread dot */
+  --color-accent-hover: #3fb4c4;
+  --color-accent-strong: #1f7e8c; /* teal dark enough for text and links on white */
+  --color-accent-light: #e3f3f5;
+  --color-on-accent: #111820; /* text on teal buttons */
+
+  --color-text: #111820;
+  --color-text-muted: #5a6e78;
   --color-background: #ffffff;
-  --color-surface: #f6f9fc;
-  --color-border: #e3e8ee;
+  --color-surface: #f1f5f6; /* Soft White: page and panel backgrounds */
+  --color-border: #dce4e7;
+  --color-border-strong: #c3ced3;
 
   /* Status: always shown with a text label, never colour alone */
   --color-success: #16794b; /* published / confirmed */
@@ -64,4 +76,5 @@
   --control-height-m: 44px; /* medium button, icon button */
   --control-height-l: 52px; /* large button, mobile button, inputs, selects */
   --focus-ring: 0 0 0 2px var(--color-accent);
+  --topbar-height: 64px;
 }
