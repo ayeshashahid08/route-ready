@@ -23,8 +23,14 @@ export default function useNotifications() {
           setError("");
           setLoading(false);
         })
-        .catch(() => {
+        .catch((err) => {
           if (!alive.current) return;
+          // First login: the server answers 403 until the password is changed.
+          // That is not a failure, the inbox is simply empty for now.
+          if (err.code === "PASSWORD_CHANGE_REQUIRED") {
+            setLoading(false);
+            return;
+          }
           setError("Couldn’t load notifications.");
           setLoading(false);
         }),

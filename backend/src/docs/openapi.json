@@ -1,90 +1,1738 @@
 {
   "openapi": "3.0.3",
-  "info": { "title": "RouteReady API", "version": "0.1.0", "description": "Core endpoints. Login first, copy the token, click Authorize, paste it." },
-  "servers": [{ "url": "/" }],
+  "info": {
+    "title": "RouteReady API",
+    "version": "0.2.0",
+    "description": "Core endpoints. Login first, copy the token, click Authorize, paste it."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
   "components": {
-    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
     "schemas": {
       "Error": {
         "type": "object",
-        "properties": { "error": { "type": "string" }, "code": { "type": "string", "example": "UNAUTHENTICATED" } }
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "example": "UNAUTHENTICATED"
+          }
+        }
       }
     },
     "responses": {
-      "Unauthenticated": { "description": "No or invalid token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
-      "Forbidden": { "description": "Wrong role, or PASSWORD_CHANGE_REQUIRED", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
-      "Validation": { "description": "VALIDATION_ERROR", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+      "Unauthenticated": {
+        "description": "No or invalid token",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Wrong role, or PASSWORD_CHANGE_REQUIRED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Validation": {
+        "description": "VALIDATION_ERROR",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
     }
   },
-  "tags": [{ "name": "Auth" }, { "name": "Profile" }, { "name": "Shifts" }],
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Profile"
+    },
+    {
+      "name": "Shifts"
+    },
+    {
+      "name": "Student"
+    },
+    {
+      "name": "Plans"
+    },
+    {
+      "name": "Captain"
+    },
+    {
+      "name": "Inbox"
+    }
+  ],
   "paths": {
     "/api/auth/login": {
       "post": {
-        "tags": ["Auth"], "summary": "Log in with phone and password",
-        "requestBody": { "required": true, "content": { "application/json": { "schema": {
-          "type": "object", "required": ["phone", "password"],
-          "properties": { "phone": { "type": "string", "example": "+923110000001" }, "password": { "type": "string", "example": "Dev12345" } }
-        } } } },
-        "responses": {
-          "200": { "description": "Token and basic user info", "content": { "application/json": { "schema": {
-            "type": "object",
-            "properties": {
-              "token": { "type": "string" },
-              "mustChangePassword": { "type": "boolean" },
-              "user": { "type": "object", "properties": { "id": { "type": "integer" }, "fullName": { "type": "string" }, "roles": { "type": "array", "items": { "type": "string" } } } }
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Log in with phone and password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phone",
+                  "password"
+                ],
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "+923110000001"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "Dev12345"
+                  }
+                }
+              }
             }
-          } } } },
-          "400": { "$ref": "#/components/responses/Validation" },
-          "401": { "description": "INVALID_CREDENTIALS", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token and basic user info",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "mustChangePassword": {
+                      "type": "boolean"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "fullName": {
+                          "type": "string"
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "description": "INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
         }
       }
     },
     "/api/auth/change-password": {
       "post": {
-        "tags": ["Auth"], "summary": "Change your password (clears the first-login flag)",
-        "security": [{ "bearerAuth": [] }],
-        "requestBody": { "required": true, "content": { "application/json": { "schema": {
-          "type": "object", "required": ["currentPassword", "newPassword"],
-          "properties": { "currentPassword": { "type": "string", "example": "Dev12345" }, "newPassword": { "type": "string", "example": "MyNewPass99" } }
-        } } } },
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Change your password (clears the first-login flag)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "currentPassword",
+                  "newPassword"
+                ],
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "example": "Dev12345"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "example": "MyNewPass99"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
-          "200": { "description": "Changed", "content": { "application/json": { "schema": { "type": "object", "properties": { "ok": { "type": "boolean" } } } } } },
-          "400": { "$ref": "#/components/responses/Validation" },
-          "401": { "$ref": "#/components/responses/Unauthenticated" }
+          "200": {
+            "description": "Changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          }
         }
       }
     },
     "/api/me": {
       "get": {
-        "tags": ["Profile"], "summary": "Who am I (works even before the first password change)",
-        "security": [{ "bearerAuth": [] }],
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Who am I (works even before the first password change)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "200": { "description": "Current user. Captains also get licenceExpiresInDays.", "content": { "application/json": { "schema": {
-            "type": "object",
-            "properties": {
-              "id": { "type": "integer" }, "fullName": { "type": "string" }, "phone": { "type": "string" },
-              "email": { "type": "string", "nullable": true },
-              "roles": { "type": "array", "items": { "type": "string" } },
-              "mustChangePassword": { "type": "boolean" }, "locationSet": { "type": "boolean" },
-              "location": { "type": "object", "nullable": true, "properties": { "lat": { "type": "number" }, "lng": { "type": "number" }, "mapsUrl": { "type": "string", "nullable": true }, "addressNote": { "type": "string", "nullable": true } } },
-              "licenceExpiresInDays": { "type": "integer", "nullable": true }
+          "200": {
+            "description": "Current user. Captains also get licenceExpiresInDays.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "fullName": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "mustChangePassword": {
+                      "type": "boolean"
+                    },
+                    "locationSet": {
+                      "type": "boolean"
+                    },
+                    "location": {
+                      "type": "object",
+                      "nullable": true,
+                      "properties": {
+                        "lat": {
+                          "type": "number"
+                        },
+                        "lng": {
+                          "type": "number"
+                        },
+                        "mapsUrl": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "addressNote": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      }
+                    },
+                    "licenceExpiresInDays": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
             }
-          } } } },
-          "401": { "$ref": "#/components/responses/Unauthenticated" }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          }
         }
       }
     },
     "/api/shifts": {
       "get": {
-        "tags": ["Shifts"], "summary": "List all shifts",
-        "security": [{ "bearerAuth": [] }],
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "List all shifts",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "200": { "description": "Array of shifts", "content": { "application/json": { "schema": { "type": "array", "items": {
-            "type": "object",
-            "properties": { "shiftCode": { "type": "string", "example": "A" }, "direction": { "type": "string", "example": "pickup" }, "campusTime": { "type": "string", "example": "08:00" }, "weekdays": { "type": "array", "items": { "type": "integer" } } }
-          } } } } },
-          "401": { "$ref": "#/components/responses/Unauthenticated" },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "200": {
+            "description": "Array of shifts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "shiftCode": {
+                        "type": "string",
+                        "example": "A"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "example": "pickup"
+                      },
+                      "campusTime": {
+                        "type": "string",
+                        "example": "08:00"
+                      },
+                      "weekdays": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/api/me/location": {
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Save home location",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "lat": 31.487,
+                "lng": 74.303,
+                "mapsUrl": null,
+                "addressNote": "Green gate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/location/parse-maps-link": {
+      "post": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Read coordinates from a Google Maps link (saves nothing)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "lat": 31.487,
+                  "lng": 74.303
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "url": "https://maps.google.com/?q=31.487,74.303"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/captain-documents": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Captain documents (last 4 characters only)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "cnicLast4": "67-1",
+                  "licenceNoLast4": "8877",
+                  "licenceExpiry": "2027-05-30",
+                  "verificationStatus": "pending",
+                  "rejectionReason": null
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "No documents yet"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Save captain documents (resets to pending)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "verificationStatus": "pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "cnic": "FAKE-CNIC-1",
+                "licenceNo": "FAKE-LIC-1",
+                "licenceExpiry": "2027-05-30"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/schedule": {
+      "get": {
+        "tags": [
+          "Student"
+        ],
+        "summary": "Weekly schedule",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "termId": 1,
+                  "termName": "Fall 2026",
+                  "days": [
+                    {
+                      "weekday": 1,
+                      "pickupShiftCode": "A",
+                      "dropoffShiftCode": "Y"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Student"
+        ],
+        "summary": "Replace weekly schedule",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "termId": 1,
+                  "termName": "Fall 2026",
+                  "days": [
+                    {
+                      "weekday": 1,
+                      "pickupShiftCode": "A",
+                      "dropoffShiftCode": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "days": [
+                  {
+                    "weekday": 1,
+                    "pickupShiftCode": "A",
+                    "dropoffShiftCode": null
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/rides": {
+      "get": {
+        "tags": [
+          "Student"
+        ],
+        "summary": "Rides in a date range (max 14 days)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "date": "2026-12-02",
+                    "direction": "pickup",
+                    "shiftCode": "A",
+                    "campusTime": "08:00",
+                    "state": "assigned",
+                    "exception": null,
+                    "assignment": {
+                      "captain": {
+                        "id": 1,
+                        "fullName": "Hamid Head",
+                        "phone": "+923000000001"
+                      },
+                      "van": {
+                        "plate": "FAKE-001"
+                      },
+                      "stopOrder": 4,
+                      "plannedTime": "07:48",
+                      "stopStatus": "pending"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-01"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-07"
+          }
+        ]
+      }
+    },
+    "/api/me/ride-exceptions": {
+      "post": {
+        "tags": [
+          "Student"
+        ],
+        "summary": "Cancel, change shift or add a ride",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "exception": {
+                    "exceptionId": 5,
+                    "rideDate": "2026-12-02",
+                    "direction": "pickup",
+                    "exceptionType": "cancel",
+                    "newShiftCode": null,
+                    "status": "applied"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "The van has already set off"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "rideDate": "2026-12-02",
+                "direction": "pickup",
+                "exceptionType": "cancel"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/captains/eligible": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Captains who can drive a shift (head)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 3,
+                    "fullName": "Bilal Captain",
+                    "phone": "+923000000003",
+                    "plate": "FAKE-003"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-02"
+          },
+          {
+            "name": "shiftCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A"
+          }
+        ]
+      }
+    },
+    "/api/plans": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Plans of one day (head)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "planId": 1,
+                    "date": "2026-12-02",
+                    "shiftCode": "A",
+                    "status": "draft",
+                    "tripCount": 2,
+                    "riderCount": 9,
+                    "unplacedCount": 1
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "/api/plans/generate": {
+      "post": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Generate or rebuild a draft plan (head)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "planId": 1,
+                  "date": "2026-12-02",
+                  "shiftCode": "A",
+                  "direction": "pickup",
+                  "campusTime": "08:00",
+                  "status": "draft",
+                  "generatedAt": "2026-12-01T12:00:00Z",
+                  "publishedAt": null,
+                  "trips": [
+                    {
+                      "tripId": 1,
+                      "status": "planned",
+                      "startTime": "06:46",
+                      "captain": {
+                        "id": 2,
+                        "fullName": "Imran Captain",
+                        "phone": "+923000000002"
+                      },
+                      "van": {
+                        "plate": "FAKE-002",
+                        "capacity": 7
+                      },
+                      "stops": [
+                        {
+                          "stopId": 1,
+                          "order": 1,
+                          "plannedTime": "06:55",
+                          "status": "pending",
+                          "student": {
+                            "id": 10,
+                            "fullName": "Student 04",
+                            "phone": "+923110000004"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unplaced": [
+                    {
+                      "student": {
+                        "id": 22,
+                        "fullName": "Student 16",
+                        "phone": "+923110000016"
+                      },
+                      "reason": "no_location"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "PLAN_PUBLISHED"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "date": "2026-12-02",
+                "shiftCode": "A"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{planId}": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "One plan (head)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "planId": 1,
+                  "date": "2026-12-02",
+                  "shiftCode": "A",
+                  "direction": "pickup",
+                  "campusTime": "08:00",
+                  "status": "draft",
+                  "generatedAt": "2026-12-01T12:00:00Z",
+                  "publishedAt": null,
+                  "trips": [
+                    {
+                      "tripId": 1,
+                      "status": "planned",
+                      "startTime": "06:46",
+                      "captain": {
+                        "id": 2,
+                        "fullName": "Imran Captain",
+                        "phone": "+923000000002"
+                      },
+                      "van": {
+                        "plate": "FAKE-002",
+                        "capacity": 7
+                      },
+                      "stops": [
+                        {
+                          "stopId": 1,
+                          "order": 1,
+                          "plannedTime": "06:55",
+                          "status": "pending",
+                          "student": {
+                            "id": 10,
+                            "fullName": "Student 04",
+                            "phone": "+923110000004"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unplaced": [
+                    {
+                      "student": {
+                        "id": 22,
+                        "fullName": "Student 16",
+                        "phone": "+923110000016"
+                      },
+                      "reason": "no_location"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/plans/{planId}/move-student": {
+      "post": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Move a student to another van (draft only)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "planId": 1,
+                  "date": "2026-12-02",
+                  "shiftCode": "A",
+                  "direction": "pickup",
+                  "campusTime": "08:00",
+                  "status": "draft",
+                  "generatedAt": "2026-12-01T12:00:00Z",
+                  "publishedAt": null,
+                  "trips": [
+                    {
+                      "tripId": 1,
+                      "status": "planned",
+                      "startTime": "06:46",
+                      "captain": {
+                        "id": 2,
+                        "fullName": "Imran Captain",
+                        "phone": "+923000000002"
+                      },
+                      "van": {
+                        "plate": "FAKE-002",
+                        "capacity": 7
+                      },
+                      "stops": [
+                        {
+                          "stopId": 1,
+                          "order": 1,
+                          "plannedTime": "06:55",
+                          "status": "pending",
+                          "student": {
+                            "id": 10,
+                            "fullName": "Student 04",
+                            "phone": "+923110000004"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unplaced": [
+                    {
+                      "student": {
+                        "id": 22,
+                        "fullName": "Student 16",
+                        "phone": "+923110000016"
+                      },
+                      "reason": "no_location"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "No free seat, or plan published"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "studentId": 10,
+                "toTripId": 2
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/plans/{planId}/swap-captain": {
+      "post": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Give a van to another eligible captain (draft only)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "planId": 1,
+                  "date": "2026-12-02",
+                  "shiftCode": "A",
+                  "direction": "pickup",
+                  "campusTime": "08:00",
+                  "status": "draft",
+                  "generatedAt": "2026-12-01T12:00:00Z",
+                  "publishedAt": null,
+                  "trips": [
+                    {
+                      "tripId": 1,
+                      "status": "planned",
+                      "startTime": "06:46",
+                      "captain": {
+                        "id": 2,
+                        "fullName": "Imran Captain",
+                        "phone": "+923000000002"
+                      },
+                      "van": {
+                        "plate": "FAKE-002",
+                        "capacity": 7
+                      },
+                      "stops": [
+                        {
+                          "stopId": 1,
+                          "order": 1,
+                          "plannedTime": "06:55",
+                          "status": "pending",
+                          "student": {
+                            "id": 10,
+                            "fullName": "Student 04",
+                            "phone": "+923110000004"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unplaced": [
+                    {
+                      "student": {
+                        "id": 22,
+                        "fullName": "Student 16",
+                        "phone": "+923110000016"
+                      },
+                      "reason": "no_location"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Plan published or van too small"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "tripId": 1,
+                "newCaptainId": 3
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/plans/{planId}/publish": {
+      "post": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "Publish and send inbox messages",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "planId": 1,
+                  "date": "2026-12-02",
+                  "shiftCode": "A",
+                  "direction": "pickup",
+                  "campusTime": "08:00",
+                  "status": "published",
+                  "generatedAt": "2026-12-01T12:00:00Z",
+                  "publishedAt": null,
+                  "trips": [
+                    {
+                      "tripId": 1,
+                      "status": "planned",
+                      "startTime": "06:46",
+                      "captain": {
+                        "id": 2,
+                        "fullName": "Imran Captain",
+                        "phone": "+923000000002"
+                      },
+                      "van": {
+                        "plate": "FAKE-002",
+                        "capacity": 7
+                      },
+                      "stops": [
+                        {
+                          "stopId": 1,
+                          "order": 1,
+                          "plannedTime": "06:55",
+                          "status": "pending",
+                          "student": {
+                            "id": 10,
+                            "fullName": "Student 04",
+                            "phone": "+923110000004"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unplaced": [
+                    {
+                      "student": {
+                        "id": 22,
+                        "fullName": "Student 16",
+                        "phone": "+923110000016"
+                      },
+                      "reason": "no_location"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Already published"
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/me/trips": {
+      "get": {
+        "tags": [
+          "Captain"
+        ],
+        "summary": "My trips for a day (published plans)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "tripId": 1,
+                    "planId": 1,
+                    "date": "2026-12-02",
+                    "shiftCode": "A",
+                    "direction": "pickup",
+                    "status": "planned",
+                    "startTime": "06:46",
+                    "campusTime": "08:00",
+                    "van": {
+                      "plate": "FAKE-002"
+                    },
+                    "stops": [
+                      {
+                        "stopId": 1,
+                        "order": 1,
+                        "plannedTime": "06:55",
+                        "status": "pending",
+                        "student": {
+                          "id": 10,
+                          "fullName": "Student 04",
+                          "phone": "+923110000004",
+                          "lat": 31.474,
+                          "lng": 74.33,
+                          "addressNote": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "/api/trip-stops/{stopId}": {
+      "patch": {
+        "tags": [
+          "Captain"
+        ],
+        "summary": "Mark a stop picked_up, no_show or pending",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "stopId": 1,
+                  "status": "picked_up"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not your stop"
+          },
+          "409": {
+            "description": "Trip completed or student cancelled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "status": "picked_up"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/trips/{tripId}": {
+      "patch": {
+        "tags": [
+          "Captain"
+        ],
+        "summary": "Start or complete a trip",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "tripId": 1,
+                  "status": "in_progress"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not your trip"
+          },
+          "409": {
+            "description": "Invalid status change"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "status": "in_progress"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/me/notifications": {
+      "get": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Inbox, newest first",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "unreadCount": 1,
+                  "items": [
+                    {
+                      "id": 1,
+                      "message": "Your pickup for Wed 2 Dec (shift A) is confirmed: van FAKE-001, 07:48.",
+                      "planId": 1,
+                      "isRead": false,
+                      "createdAt": "2026-12-01T12:00:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 50
+          }
+        ]
+      }
+    },
+    "/api/me/notifications/{id}/read": {
+      "post": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Mark one message read",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/me/notifications/read-all": {
+      "post": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Mark all messages read",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Validation"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
         }
       }
     }
