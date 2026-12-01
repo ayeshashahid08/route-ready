@@ -6,25 +6,13 @@ import RouteIllustration from "./RouteIllustration";
 import logo from "../assets/brand/routeready-logo.png";
 import "./LoginPage.css";
 import friendlyError from "../ui/errors";
+import { normalisePhone } from "../ui/phone";
 
 const ROLES = [
   { value: "head", label: "Head of Service" },
   { value: "captain", label: "Captain" },
   { value: "student", label: "Student" },
 ];
-
-/*
-  Turns what people type into the contract's phone format, "+923001234567".
-  Accepts 03001234567, 0300 1234567, 923001234567 and +92 300 1234567.
-  Returns null if it isn't a Pakistani mobile number.
-*/
-function normalisePhone(raw) {
-  let n = raw.replace(/[^\d+]/g, "");
-  if (n.startsWith("+92")) n = n.slice(3);
-  else if (n.startsWith("92")) n = n.slice(2);
-  else if (n.startsWith("0")) n = n.slice(1);
-  return /^3\d{9}$/.test(n) ? `+92${n}` : null;
-}
 
 const Icon = {
   phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
