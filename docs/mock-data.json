@@ -144,5 +144,204 @@
       { "id": 2, "message": "Your cancellation for Tue 24 Nov was applied.",
         "planId": null, "isRead": true, "createdAt": "2026-11-21T09:10:00Z" }
     ]
-  }
+  },
+  "adminUsers": [
+    {
+      "id": 1,
+      "fullName": "Hamid Head",
+      "phone": "+923000000001",
+      "email": null,
+      "roles": [
+        "captain",
+        "head"
+      ],
+      "isActive": true,
+      "mustChangePassword": false,
+      "locationSet": true,
+      "captain": {
+        "verificationStatus": "verified",
+        "licenceExpiry": "2027-09-27",
+        "licenceExpiresInDays": 300,
+        "van": {
+          "vanId": 1,
+          "plate": "FAKE-001"
+        },
+        "unavailableShifts": []
+      }
+    },
+    {
+      "id": 3,
+      "fullName": "Bilal Captain",
+      "phone": "+923000000003",
+      "email": null,
+      "roles": [
+        "captain"
+      ],
+      "isActive": true,
+      "mustChangePassword": false,
+      "locationSet": true,
+      "captain": {
+        "verificationStatus": "verified",
+        "licenceExpiry": "2027-01-10",
+        "licenceExpiresInDays": 40,
+        "van": {
+          "vanId": 3,
+          "plate": "FAKE-003"
+        },
+        "unavailableShifts": []
+      }
+    },
+    {
+      "id": 6,
+      "fullName": "Danish Pending",
+      "phone": "+923000000006",
+      "email": null,
+      "roles": [
+        "captain"
+      ],
+      "isActive": true,
+      "mustChangePassword": false,
+      "locationSet": true,
+      "captain": {
+        "verificationStatus": "pending",
+        "licenceExpiry": "2027-03-11",
+        "licenceExpiresInDays": 100,
+        "van": {
+          "vanId": 6,
+          "plate": "FAKE-006"
+        },
+        "unavailableShifts": []
+      }
+    },
+    {
+      "id": 4,
+      "fullName": "Salman PartTime",
+      "phone": "+923000000004",
+      "email": null,
+      "roles": [
+        "captain"
+      ],
+      "isActive": true,
+      "mustChangePassword": false,
+      "locationSet": true,
+      "captain": {
+        "verificationStatus": "verified",
+        "licenceExpiry": "2027-04-30",
+        "licenceExpiresInDays": 150,
+        "van": {
+          "vanId": 4,
+          "plate": "FAKE-004"
+        },
+        "unavailableShifts": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "fullName": "Student 01",
+      "phone": "+923110000001",
+      "email": null,
+      "roles": [
+        "student"
+      ],
+      "isActive": true,
+      "mustChangePassword": false,
+      "locationSet": true,
+      "captain": null
+    },
+    {
+      "id": 22,
+      "fullName": "Student 16",
+      "phone": "+923110000016",
+      "email": null,
+      "roles": [
+        "student"
+      ],
+      "isActive": true,
+      "mustChangePassword": true,
+      "locationSet": false,
+      "captain": null
+    }
+  ],
+  "adminVans": [
+    {
+      "vanId": 1,
+      "plate": "FAKE-001",
+      "capacity": 7,
+      "ownership": "captain_owned",
+      "isActive": true,
+      "captain": {
+        "id": 1,
+        "fullName": "Hamid Head"
+      }
+    },
+    {
+      "vanId": 2,
+      "plate": "FAKE-002",
+      "capacity": 7,
+      "ownership": "captain_owned",
+      "isActive": true,
+      "captain": {
+        "id": 2,
+        "fullName": "Imran Captain"
+      }
+    },
+    {
+      "vanId": 3,
+      "plate": "FAKE-003",
+      "capacity": 7,
+      "ownership": "head_provided",
+      "isActive": true,
+      "captain": {
+        "id": 3,
+        "fullName": "Bilal Captain"
+      }
+    }
+  ],
+  "adminDocuments": [
+    {
+      "captain": {
+        "id": 6,
+        "fullName": "Danish Pending",
+        "phone": "+923000000006"
+      },
+      "cnic": "FAKE-CNIC-6",
+      "licenceNo": "FAKE-LIC-6",
+      "licenceExpiry": "2027-03-11",
+      "licenceExpiresInDays": 100,
+      "verificationStatus": "pending",
+      "rejectionReason": null,
+      "updatedAt": "2026-12-01T12:45:37Z"
+    },
+    {
+      "captain": {
+        "id": 3,
+        "fullName": "Bilal Captain",
+        "phone": "+923000000003"
+      },
+      "cnic": "FAKE-CNIC-3",
+      "licenceNo": "FAKE-LIC-3",
+      "licenceExpiry": "2027-01-10",
+      "licenceExpiresInDays": 40,
+      "verificationStatus": "verified",
+      "rejectionReason": null,
+      "updatedAt": "2026-12-01T12:45:37Z"
+    }
+  ],
+  "adminLeaves": [
+    {
+      "leaveId": 1,
+      "captain": {
+        "id": 3,
+        "fullName": "Bilal Captain"
+      },
+      "date": "2026-12-02",
+      "shiftCode": null,
+      "reason": "Fake: family event"
+    }
+  ]
 }

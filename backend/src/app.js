@@ -24,6 +24,7 @@ app.use('/api/shifts', require('./routes/shifts.routes'));
 app.use('/api/location', require('./routes/location.routes'));
 app.use('/api/plans', require('./routes/plans.routes'));
 app.use('/api/captains', require('./routes/captains.routes'));
+app.use('/api/admin', require('./routes/admin.routes'));
 app.use('/api', require('./routes/trips.routes'));
 
 // These two must stay LAST: unknown URLs first, then the error handler.

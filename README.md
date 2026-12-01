@@ -51,6 +51,9 @@ Set `VITE_USE_MOCK=true` in `frontend/.env` to use fake data without a backend.
 | 03110000001 ... 03110000015 | Student 01 ... Student 15 |
 | 03110000016 | Student 16 (first login: must change password and set location) |
 
+New people are added by the head (contract section 7, `/api/admin/users`) with a temporary
+password; at first login they change it and set their home location.
+
 Demo flow: log in as the head, pick tomorrow, shift A, Generate, then Publish.
 Log in as Student 01 to see the assigned van, and as Imran Captain to see the trip.
 
