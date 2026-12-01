@@ -1,4 +1,5 @@
 const pool = require('../db');
+const { today } = require('../utils/time');
 
 // Every query uses ? placeholders. The driver sends the values separately from the SQL,
 // so user input can never change the query itself (SQL injection protection).
@@ -28,8 +29,8 @@ async function setPassword(userId, hash) {
 // Days until the licence expires (negative if already expired). null if no documents yet.
 async function getLicenceDaysLeft(captainId) {
   const [rows] = await pool.query(
-    'SELECT DATEDIFF(licence_expiry, CURDATE()) AS days FROM captain_documents WHERE captain_id = ?',
-    [captainId]
+    'SELECT DATEDIFF(licence_expiry, ?) AS days FROM captain_documents WHERE captain_id = ?',
+    [today(), captainId]
   );
   return rows.length ? rows[0].days : null;
 }

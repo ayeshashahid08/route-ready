@@ -127,7 +127,7 @@ async function main() {
 
     await conn.commit();
     console.log('Seeded: 6 staff (with vans), 16 students, 1 term, schedules, 1 leave, campus location.');
-    console.log(`Login with any phone, e.g. +9230000${pad(1)} (head), password: ${DEV_PASSWORD}`);
+    console.log(`Login with any phone, e.g. +92300000${pad(1)} (head) or +92311000${pad(1)} (student), password: ${DEV_PASSWORD}`);
   } catch (err) {
     await conn.rollback();
     throw err;
